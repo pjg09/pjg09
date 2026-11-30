@@ -57,6 +57,16 @@ interactive shell, written in C. Operating systems from the inside.
   triggers a webhook that issues a single-use token by email, and the token unlocks the
   booking flow.
 
+### Written
+
+FoodCash is closed source, but I document the decisions behind it.
+
+- **[The Database Owns the Money](https://github.com/pjg09/writing/blob/main/the-database-owns-the-money.md)**
+  Why every money and inventory write moved into PostgreSQL functions and triggers, the
+  invariant it buys, and the five costs the decision carries.
+- **[FoodCash product brief](https://github.com/pjg09/writing/blob/main/foodcash-product-brief.md)**
+  Architecture, roles, scale counted in the repository, and what the system does not do.
+
 ### How I work with coding agents
 
 I build with Claude Code daily, and most of the work is in the harness around the model
