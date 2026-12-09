@@ -31,15 +31,17 @@ two concurrent payments from exceeding a mandate cap.
 **[Veritas](https://github.com/luisseoanes/Veritas)** - neuro-symbolic commercial
 intelligence agent, a knowledge graph of 230 components and 2,277 edges plus a CSP solver,
 so recommendations are valid by construction. The language model translates, it does not
-decide. Third place out of more than 20 teams. I isolated the model from the decision core
-and enforced that boundary with a test that parses the project AST and fails CI if the graph
-or solver modules import the LLM layer.
+decide. Third place out of more than 20 teams. I built the agent profile and the guardrail
+that rejects tools outside it, the admin chatbot, the API layer and the observability module.
+→ [my commits](https://github.com/luisseoanes/Veritas/commits/main?author=pjg09)
 
 **[dfsha](https://github.com/pjg09/dfsha)** - a distributed file system with high
 availability, block partitioning, replication, consistency and a server-to-server service.
 
-**[minios-lab](https://github.com/pjg09/minios-lab)** - a round-robin scheduler and an
-interactive shell, written in C. Operating systems from the inside.
+**[minios-lab](https://github.com/pjg09/minios-lab)** - an operating systems lab in C, a
+round-robin scheduler and an interactive shell, built by a team of three. My part was process
+creation (fork, exec and the PCB), the kill and stats commands, wait-time tracking, a fix for
+a kill and SIGCHLD race, and the release pipeline.
 
 ### Also
 
@@ -72,8 +74,7 @@ FoodCash is closed source, but I document the decisions behind it.
 I build with Claude Code daily, and most of the work is in the harness around the model
 rather than the prompts:
 
-- **Constraints enforced by CI, not by instructions.** In Veritas a test parses the project
-  AST so the graph and solver modules cannot import the LLM layer, in Pay(A)gents a test
+- **Constraints enforced by CI, not by instructions.** In Pay(A)gents I wrote a test that
   guards the API layer boundaries. An agent cannot quietly violate the architecture, because
   the build fails.
 - **Context files kept as a first-class artifact.** `CLAUDE.md` per area rather than one
